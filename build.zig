@@ -222,11 +222,11 @@ pub const emsdk = struct {
                 cmd.addFileArg(script);
                 break :blk cmd;
             },
-            .windows => blk: {
-                var cmd = b.addSystemCommand(&.{ "takeown", "/f" });
-                cmd.addFileArg(script);
-                break :blk cmd;
-            },
+            // .windows => blk: {
+            //     var cmd = b.addSystemCommand(&.{ "takeown", "/f" });
+            //     cmd.addFileArg(script);
+            //     break :blk cmd;
+            // },
             else => null,
         };
         if (make_script_exec) |mse| update.step.dependOn(&mse.step);
